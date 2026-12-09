@@ -1,0 +1,19 @@
+{
+  "name": "evidencegraph-relate",
+  "version": "1.0.0",
+  "description": "Agent spend-review gate whose evidence, vendor trust and audit trail live in a Relate graph",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "demo": "node src/demo.js",
+    "build:web": "esbuild web/app.js --bundle --format=esm --outfile=docs/bundle.mjs && cp node_modules/@relate/relate-wasm/*.wasm docs/"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@relate/relate": "^1.6.0",
+    "@relate/relate-wasm": "^1.6.0",
+    "esbuild": "^0.28.2"
+  }
+}

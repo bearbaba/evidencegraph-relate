@@ -51,6 +51,10 @@ npm run demo      # five scenarios end-to-end (add --json for machine-readable o
 
 Demo scenarios: legitimate purchase (ALLOW), evidence padding (BLOCK), bulk purchase with owner approval (REVIEW → ALLOW), revoked vendor (BLOCK), same-content hash padding (BLOCK). The demo ends by re-verifying the audit chain from the graph.
 
+### Persistent store
+
+The demo creates a **persistent Relate store** at `data/evidencegraph-store` (relative to the repo root; override with `RELATE_STORE=/path/to/store`, or pass `--memory` for an ephemeral run). The first run seeds vendors, records the five scenarios and writes the hash-chained audit trail into that store. Run `npm run demo` a second time: it reopens the same store, finds the persisted graph, re-derives the policy facts with Cypher and re-verifies the audit chain from disk — the decisions and hashes are identical across runs. Delete the `data/` directory to start from scratch. Tests always run against isolated in-memory stores.
+
 ## Browser demo (Relate WASM)
 
 The same gate runs fully in the browser with `@relate/relate-wasm` — no server, no API key:
